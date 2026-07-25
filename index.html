@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق العداد والإحالة</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00ff88">
+<style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Arial';}
+  body {display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; background:#0a0a0a; color:#fff; padding:20px;}
+  .card {background:#1a1a1a; padding:30px; border-radius:20px; text-align:center; width:100%; max-width:400px; box-shadow:0 0 20px #00ff8844;}
+  h1 {font-size:90px; color:#00ff88; margin:20px 0;}
+  .info {background:#222; padding:15px; border-radius:12px; margin:15px 0;}
+  .info p {margin:8px 0; font-size:18px;}
+  .referral {font-size:28px; font-weight:bold; color:#00ff88; letter-spacing:2px;}
+  .btns {display:flex; gap:10px; justify-content:center; margin-top:20px; flex-wrap:wrap;}
+  button {font-size:20px; padding:15px 25px; border:none; border-radius:12px; background:#00ff88; color:#000; font-weight:bold; cursor:pointer;}
+  button:active {transform:scale(0.95);}
+  button.share {background:#0088ff; color:#fff;}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>العداد</h2>
+    
+    <div class="info">
+      <p>رمز الإحالة الخاص بك</p>
+      <p class="referral" id="refCode">#1</p>
+    </div>
+
+    <h1 id="count">0</h1>
+
+    <div class="btns">
+      <button onclick="decrease()">-</button>
+      <button onclick="reset()">تصفير</button>
+      <button onclick="increase()">+</button>
+    </div>
+
+    <div class="btns">
+      <button class="share" onclick="shareRef()">مشاركة رمز الإحالة</button>
+    </div>
+  </div>
+
+<script> 
+  // نجيب العداد والرمز من التخزين
+  let count = localStorage.getItem('count') ? parseInt(localStorage.getItem('count')) : 0;
+  let refCode = localStorage.getItem('refCode');
+  
+  // اذا اول مرة يفتح التطبيق ننطي رقم 1 ونخزنه
+  if(!refCode){
+    let lastId = localStorage.getItem('lastRefId') ? parseInt(localStorage.getItem('lastRefId')) : 0;
+    lastId = lastId + 1;
+    refCode = lastId;
+    localStorage.setItem('refCode', refCode);
+    localStorage.setItem('lastRefId', lastId);
+  }
+
+  const counter = document.getElementById('count');
+  const refEl = document.getElementById('refCode');
+  counter.innerText = count;
+  refEl.innerText = '#' + refCode;
+
+  function save(){ localStorage.setItem('count', count); }
+
+  function increase(){ count++; counter.innerText=count; save(); }
+  function decrease(){ count--; counter.innerText=count; save(); }
+  function reset(){ count=0; counter.innerText=count; save(); }
+
+  // مشاركة الرمز
+  function shareRef(){
+    const text = `هذا رمز الإحالة الخاص بي: #${refCode} \nاستخدمه للانضمام`;
+    if(navigator.share){
+      navigator.share({title: 'رمز الإحالة', text: text});
+    } else {
+      navigator.clipboard.writeText(text);
+      alert('تم نسخ رمز الإحالة: #' + refCode);
+    }
+  }
+</script>
+</body>
+</html>
