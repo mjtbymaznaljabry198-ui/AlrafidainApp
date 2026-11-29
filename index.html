@@ -47,7 +47,7 @@
   let count = localStorage.getItem('count') ? parseInt(localStorage.getItem('count')) : 0;
   let refCode = localStorage.getItem('refCode');
   
-  // اذا اول مرة يفتح التطبيق ننطي رقم 1 ونخزنه
+  // اذا اول مرة ةيتيزيفتح التطبيق ننطي رقم 1 ونخزنه
   if(!refCode){
     let lastId = localStorage.getItem('lastRefId') ? parseInt(localStorage.getItem('lastRefId')) : 0;
     lastId = lastId + 1;
